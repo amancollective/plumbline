@@ -1,0 +1,38 @@
+{
+  "name": "plumbline",
+  "version": "1.0.0",
+  "description": "One API call to know if a lead is real. Checks emails, phone numbers and company websites, on a server you host yourself.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/plumbline",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amancollective/plumbline.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amancollective/plumbline/issues"
+  },
+  "keywords": [
+    "email-validation",
+    "phone-validation",
+    "lead-validation",
+    "data-enrichment",
+    "api",
+    "self-hosted"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test \"test/*.test.js\"",
+    "site": "node scripts/site.mjs"
+  },
+  "dependencies": {
+    "disposable-email-domains": "^1.0.62",
+    "libphonenumber-js": "^1.13.19"
+  }
+}

@@ -1,0 +1,14 @@
+# Lets "Deploy to Render" set up Plumbline in a few clicks.
+services:
+  - type: web
+    name: plumbline
+    runtime: node
+    plan: free
+    buildCommand: npm install --no-audit --no-fund
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: PLUMBLINE_API_KEYS
+        generateValue: true
+      - key: PLUMBLINE_TRUST_PROXY
+        value: "1"

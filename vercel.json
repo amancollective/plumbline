@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/v1/check",
+      "destination": "/api/check"
+    },
+    {
+      "source": "/v1/check/batch",
+      "destination": "/api/check?path=batch"
+    },
+    {
+      "source": "/health",
+      "destination": "/api/check?path=health"
+    }
+  ]
+}

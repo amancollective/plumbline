@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Plumbline: one API call to know if a lead is real</title>
+  <meta name="description" content="An open-source API you host yourself that checks emails, phone numbers and company websites before bad data reaches your CRM.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="logo.svg" alt="Plumbline" width="148" height="40"></a>
+    <nav>
+      <a href="#checks">Checks</a>
+      <a href="#api">API</a>
+      <a href="#try">Try it</a>
+      <a href="https://github.com/amancollective/plumbline">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>One API call to know if a lead is real.</h1>
+      <p>Plumbline checks an email, a phone number and a company website in one request, so typos, throwaway inboxes and fake numbers stop at your form instead of reaching your CRM. It's open source and runs on a server you host.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/amancollective/plumbline#host-your-own">Host your own</a>
+        <a class="btn" href="#try">Try an email here</a>
+      </div>
+    </section>
+
+    <section id="checks" class="grid3">
+      <div class="card">
+        <h2>Email</h2>
+        <ul>
+          <li>Typos in the address, with a suggested fix</li>
+          <li>Whether the domain receives email at all</li>
+          <li>Throwaway inboxes, from a list of over 120,000 domains</li>
+          <li>Team addresses like sales@, and free providers like Gmail</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Phone</h2>
+        <ul>
+          <li>Valid for its country's numbering plan</li>
+          <li>Mobile, landline, toll free, internet or premium rate</li>
+          <li>Standard formats: +14155550142 and (415) 555-0142</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Company</h2>
+        <ul>
+          <li>Reads the company's own homepage: name, description, language</li>
+          <li>Finds its LinkedIn, X, GitHub and other profiles</li>
+          <li>Needs no data provider and no extra key</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="api" class="api">
+      <div>
+        <h2>One request, plain answers.</h2>
+        <p>Every check says what it found and why, in words you can show the person who filled in the form.</p>
+        <p class="muted">Results are <code>valid</code>, <code>risky</code>, <code>invalid</code> or <code>unknown</code>. The overall result is the weakest of the email and phone results.</p>
+      </div>
+      <div class="code">
+        <pre><code>curl https://your-plumbline.example.com/v1/check \
+  -H "Authorization: Bearer $PLUMBLINE_KEY" \
+  -d email=maya@gmial.com \
+  -d phone="+1 415 555 0142"</code></pre>
+        <pre><code>{
+  "result": "risky",
+  "email": {
+    "result": "risky",
+    "reason": "This might be a typo. Did you mean maya@gmail.com?",
+    "suggestion": "maya@gmail.com",
+    "disposable": false,
+    "mail_server": true
+  },
+  "phone": {
+    "result": "valid",
+    "e164": "+14155550142",
+    "line_type": "landline or mobile",
+    "country": "US"
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <section id="try" class="try">
+      <h2>Try it</h2>
+      <div class="grid2">
+        <form id="offline" class="card" autocomplete="off">
+          <h3>Check an email in this page</h3>
+          <p class="muted">Syntax, typos and team addresses run right here. Mail servers and throwaway inboxes need your own server.</p>
+          <label>Email <input name="email" type="text" spellcheck="false" placeholder="maya@gmial.com"></label>
+          <div class="result" id="offline-result" aria-live="polite"></div>
+        </form>
+        <form id="live" class="card" autocomplete="off">
+          <h3>Ask your own Plumbline</h3>
+          <p class="muted">Once yours is running, check anything against it. Your key stays in this page and goes only to your server.</p>
+          <label>Your Plumbline address <input name="base" type="url" spellcheck="false" placeholder="https://your-plumbline.onrender.com"></label>
+          <label>API key <input name="key" type="password" spellcheck="false" placeholder="Leave empty if yours has none"></label>
+          <div class="row">
+            <label>Email <input name="email" type="text" spellcheck="false"></label>
+            <label>Phone <input name="phone" type="text" spellcheck="false"></label>
+          </div>
+          <label>Company domain <input name="domain" type="text" spellcheck="false" placeholder="Optional, like example.com"></label>
+          <button class="btn primary" type="submit">Check</button>
+          <pre class="out" id="live-result" aria-live="polite" hidden></pre>
+        </form>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>Host your own</h2>
+      <p>Plumbline is a small Node.js server with no database. Deploy it to Render in a few clicks, run it with Docker, or try it on your own computer. The <a href="https://github.com/amancollective/plumbline#host-your-own">step-by-step guide</a> covers each one.</p>
+      <p>Want it set up on your forms and CRM? <a href="https://amandudeja.com">Get in touch with Aman Dudeja</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Plumbline is open source under the AGPL-3.0 licence. <a href="https://github.com/amancollective/plumbline">Source on GitHub</a>.</p>
+  </footer>
+</body>
+</html>
